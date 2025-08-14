@@ -1,0 +1,12 @@
+[Unit]
+Description=Set battery charge thresholds
+After=multi-user.target
+ConditionPathExists=/sys/class/power_supply/BAT0/charge_start_threshold
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/battery-threshold.sh
+RemainAfterExit=true
+
+[Install]
+WantedBy=multi-user.target
